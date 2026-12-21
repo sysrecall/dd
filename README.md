@@ -14,6 +14,57 @@ Decision Delta is an agentic CTO signal system with three stages:
 The gate is the point: **the model drafts, code decides.** No LLM runs in the
 verdict path.
 
+## Architecture
+
+```mermaid
+flowchart TD
+    subgraph Inputs["Inputs"]
+        HN["Hacker News Algolia API"]
+        PH["Product Hunt Atom feed"]
+        GH["GitHub search + release feeds"]
+        Single["URL / file / text / stdin"]
+    end
+
+    subgraph Prep["Deterministic collection & preparation"]
+        Collect["dd/radar.py<br/>collect, dedupe, enrich links"]
+        Select["Decision-impact scoring<br/>noise + prerelease filters"]
+        Snapshot["dd/snapshot.py<br/>source.txt + snapshot.json<br/>SHA-256 hash"]
+    end
+
+    subgraph Agents["OpenCode agents (untrusted authors)"]
+        Triage["triage agent<br/>prompts/triage.md<br/>decision frame JSON"]
+        Brief["brief agent<br/>prompts/radar_brief.md / brief.md<br/>Markdown draft"]
+    end
+
+    subgraph Trust["Trusted deterministic boundary"]
+        Ledger["dd/workflow.py + dd/ledger.py<br/>extract claims, build ledger"]
+        Gate["dd/gate.py<br/>pure fail-closed gate<br/>exact quote/number + hash match"]
+    end
+
+    subgraph Results["Results"]
+        Repair["Bounded repair<br/>violations sent back to brief agent"]
+        Publish["Published artifacts<br/>brief.md / mdx / json<br/>preview.html / site export"]
+        Block["Blocked<br/>violations recorded<br/>nothing published"]
+    end
+
+    HN --> Collect
+    PH --> Collect
+    GH --> Collect
+    Collect --> Select --> Snapshot
+    Single --> Snapshot
+    Snapshot -->|"source attachment"| Triage
+    Triage -->|"decision frame JSON"| Brief
+    Snapshot -->|"source attachment"| Brief
+    Brief -->|"draft"| Ledger --> Gate
+    Gate -->|"published"| Publish
+    Gate -->|"blocked, repair left"| Repair
+    Repair -->|"violations + previous draft"| Brief
+    Gate -->|"blocked"| Block
+```
+
+The two agents never decide publication. The snapshot hash and every quoted
+string and number are checked by plain Python code outside the LLM path.
+
 ## What makes this judgment, not a prompt wrapper
 
 - **Agents cannot approve their own hallucinations.** Every quote and number in
