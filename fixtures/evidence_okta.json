@@ -1,0 +1,14 @@
+{
+  "source": {
+    "snapshot": "fixtures/snapshots/okta_cve.txt",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-135413"
+  },
+  "claims": [
+    { "kind": "quote",  "text": "without demarcated content boundaries" },
+    { "kind": "quote",  "text": "from 0 before 1.1.9" },
+    { "kind": "number", "text": "CVE-2026-135413" },
+    { "kind": "number", "text": "2026-12-15" },
+    { "kind": "number", "text": "5.9" },
+    { "kind": "number", "text": "1.1.9" }
+  ]
+}

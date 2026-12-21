@@ -1,0 +1,14 @@
+SOURCE: CVE-2026-135413, CVE.org record (CNA: Okta), published 2026-12-15.
+NOTE: curated excerpt, not a byte-for-byte page capture. The sha256 recorded
+in runs/snapshot.json covers THIS file, not the live page.
+
+Published: 2026-12-15
+CVE: CVE-2026-135413
+CWE-1427: Improper Neutralization of Input Used for LLM Prompting
+CVSS 3.1: 5.9 MEDIUM (AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:H/A:N)
+Affected: okta-mcp-server, affected from 0 before 1.1.9
+Unaffected: 1.1.9
+Finder: Eli Ainhorn
+
+Description:
+An issue in the Okta Open Source Model Context Protocol (MCP) Server (okta-mcp-server) allows text strings within Okta System Log fields (such as the User-Agent header) to be processed by a connected Large Language Model (LLM) without demarcated content boundaries. When an administrator executes queries retrieving these log fields, the connected LLM or MCP client may process embedded text strings as instructions. This can lead to system transactions within the configured OAuth scopes and permissions of the MCP server. In versions prior to 1.1.9, state-modifying tools utilizing a default confirmation mechanism could execute without explicit user confirmation if the connected MCP client did not support protocol-level elicitation.

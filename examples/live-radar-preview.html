@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Delta: Unpatched iOS Sandbox Escape Forces a Fleet Decision — verified brief preview</title>
+<style>
+:root { --ink:#161616; --muted:#625d54; --paper:#f7f4ec; --card:#fffdf8; --line:#ddd5c5; --accent:#0e6b57; --warn:#9b2c2c; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,serif; line-height:1.65; }
+header { background:#111; color:#f7f4ec; padding:18px 24px; font-family:system-ui,sans-serif; font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+main { max-width:780px; margin:0 auto; padding:36px 24px 64px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:clamp(24px,4vw,44px); box-shadow:0 12px 34px rgba(20,20,20,.06); }
+h1 { font-size:clamp(30px,5vw,44px); line-height:1.12; margin:0 0 18px; }
+h2 { font-size:26px; margin:0 0 8px; }
+.kicker { font-family:system-ui,sans-serif; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+section { margin-top:30px; }
+p, li { font-size:18px; }
+.gate { margin-top:28px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; font-family:system-ui,sans-serif; font-size:14px; }
+.badge { display:inline-block; padding:4px 10px; border-radius:999px; font-weight:800; font-size:12px; letter-spacing:.08em; }
+.badge.published { background:#e2f1eb; color:var(--accent); }
+.badge.blocked { background:#f7e4e4; color:var(--warn); }
+.citation { font-family:system-ui,sans-serif; font-size:.72em; vertical-align:super; color:var(--accent); font-weight:700; }
+.sources { margin-top:28px; font-family:system-ui,sans-serif; font-size:13px; color:var(--muted); }
+.sources h2 { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; }
+.sources ul { padding-left:20px; margin:0 0 14px; }
+.sources li { font-size:13px; margin:6px 0; word-break:break-word; }
+.meta { font-size:12px; color:var(--muted); word-break:break-all; }
+code { font-family:ui-monospace,monospace; background:#eee9dc; padding:2px 5px; border-radius:4px; word-break:break-all; }
+a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>Decision Delta · Verified CTO Brief · Preview</header>
+<main>
+  <article class="card"><h1>Decision Delta: Unpatched iOS Sandbox Escape Forces a Fleet Decision</h1><section><div class="kicker">WHAT CHANGED</div><p>A researcher has published hotd0g, a sandbox escape for iOS 15.0 to 27.3 (RC), calling it "a 0 day" as of writing and saying the notice will be updated once it is "finally fixed" <span class="citation">[2]</span>. The release says it can "read and write" /private/var/mobile/Containers, /private/var/mobile/Media and /private/var/mobile/Library and anything mobile owned under them, "excluding Keychain, TCC and live Health"; it "runs as mobile", has sandbox exceptions, and exposes an XPC interface. The title attributes publication to "no response from Apple" <span class="citation">[2]</span>.</p>
+<p>This lands alongside vendor and legal shifts that affect incident response, not just endpoint security. A critique argues Anthropic’s API is too expensive to serve as a platform <span class="citation">[1]</span>. A postdoc reports that Opus 5.5 refuses "machine learning for biology" work after "the safeguards flagged my session" <span class="citation">[3]</span>. A new license excludes Anthropic, PBC "from any rights whatsoever" while reserving "text-and-data-mining rights" <span class="citation">[5]</span>. In Canada, the House of Commons passed Bill C-22; as described, it retains "an open-ended right to issue permanently secret orders" and lets government require "electronic service providers in Canada" to "record the movements and activities of their users", while accepting an amendment making it easier for providers to attempt to refuse "orders that would compromise the security of their services" <span class="citation">[4]</span>.</p></section>
+<section><div class="kicker">THE DECISION THIS TOUCHES</div><p>Whether to restrict or apply compensating controls to corporate and BYOD iPhone access on iOS 15.0 to 27.3 (RC) while the reported sandbox escape remains unpatched.</p>
+<p>Delay leaves affected devices with a potential path to container, media, and Library data. Until Apple patches or a validated mitigation exists, every iPhone in the affected range that can reach corporate mail, SSO, VPN, customer data, or source code is in scope <span class="citation">[2]</span>. For BYOD, the exclusion of Keychain, TCC and live Health does not protect the data that remains reachable. If Canadian service-provider obligations apply, device data handling and incident response also become legal exposure <span class="citation">[4]</span>. And if security or remediation work depends on a single model provider, pricing, safety refusals, or licensing can disrupt response when a patch or investigation is time-sensitive <span class="citation">[1]</span><span class="citation">[3]</span><span class="citation">[5]</span>.</p></section>
+<section><div class="kicker">RECOMMENDED ACTION</div><ul><li>Approve an interim mobile-access policy now. Inventory managed and BYOD iPhones in the affected range and classify which can reach corporate mail, SSO, VPN, customer data, or code repositories.</li><li>Block or suspend corporate access for affected devices that cannot be upgraded or replaced. If business need requires continued access, require a managed device, limit locally stored corporate data in container-backed apps and media, and record the accepted risk with an owner. Do not treat exclusions for Keychain, TCC, or live Health as sufficient protection for the rest.</li><li>Ask Apple and your mobile-management vendor for patch status, mitigations, and timelines. Do not run the publicly released proof of concept on production devices.</li><li>If Canadian service-provider obligations may apply, have legal and privacy counsel map Bill C-22’s recording and order exposure onto device data and incident-response procedures <span class="citation">[4]</span>.</li><li>Confirm an alternate approved model or tool path for security and remediation work so pricing, safety refusals, or licensing changes cannot block incident response <span class="citation">[1]</span><span class="citation">[3]</span><span class="citation">[5]</span>.</li></ul></section>
+<section><div class="kicker">WHAT WE COULDN&#x27;T VERIFY</div><ul><li>The snapshot does not establish whether the sandbox escape has been exploited, how many devices are affected, what access or user interaction is required to trigger it, or whether Apple has acknowledged, patched, or mitigated it. The technical claims come from the public release and have not been independently validated <span class="citation">[2]</span>.</li><li>We cannot verify whether the organization has iPhones in the affected range, how BYOD access is configured, or whether Canadian service-provider obligations apply. The Bill C-22 account is from a press release, not final legislative text; the Senate’s next step and effective obligations are unconfirmed <span class="citation">[4]</span>.</li><li>Claude API pricing is an opinion claim with truncated supporting evidence, not a complete cost study <span class="citation">[1]</span>. The Opus 5.5 refusal is a single user report with no Anthropic statement or confirmed scope <span class="citation">[3]</span>. MITNC-1.0’s enforceability and adoption are unverified <span class="citation">[5]</span>.</li><li>None of these accounts proves the iOS flaw is being actively exploited or that the adjacent vendor and legal developments affect this organization.</li></ul></section></article>
+  <aside class="gate">
+    <strong>Deterministic gate <span class="badge published">PUBLISHED</span></strong>
+    <div>Checked 22 claims · 20 verified rows · 0 unverified rows · No LLM in the verdict path.</div>
+    
+  </aside>
+  <footer class="sources">
+    <h2>Sources</h2>
+    <ul><li><span>[1]</span> <a href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html">Don&#x27;t pay Claude API rates</a></li><li><span>[2]</span> <a href="https://github.com/lostfnm/hotd0g">Researcher releases iOS zero-day after no response from Apple</a></li><li><span>[3]</span> <a href="https://news.ycombinator.com/item?id=50968353">Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code</a></li><li><span>[4]</span> <a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake">Bill C-22&#x27;s passage is a generational mistake</a></li><li><span>[5]</span> <a href="https://github.com/the-shop/mitnc">MIT + NO CLAUDE License (MITNC-1.0)</a></li></ul>
+    <div class="meta">Snapshot SHA-256 <code>1c75828c590c8a7acac3f8360f2734a3ce05b1939da2cc34510f40260892a0c0</code></div>
+  </footer>
+</main>
+</body>
+</html>
